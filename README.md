@@ -101,10 +101,10 @@ DEVICES = {"Qwen3-VL": "cuda:0", "InternVL": "cuda:1", "MiniCPM-V": "cuda:2"}
 Run one command per benchmark. Each run starts three worker processes, one per model, and writes one JSON line per sample.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mathvista --z-threshold -0.3 --window-size 16
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mathvista --z-threshold -0.3 --window-size 16 --answer-bid max_conf
 CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset logicvista --z-threshold -0.3 --window-size 16
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mmstar --z-threshold -0.3 --window-size 16
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset hallusionbench --z-threshold -0.3 --window-size 16
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mmstar --z-threshold -0.3 --window-size 8 --initial-trial-windows 2 --delay-bid off --answer-bid max_conf
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset hallusionbench --z-threshold -0.4 --window-size 16 --answer-bid max_conf
 ```
 
 * **Input:** `DATASET_PATHS[<dataset>]` and `MODEL_PATHS` from `main.py`.
@@ -119,7 +119,8 @@ CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mmstar --z-threshold -0.3 --
 
 ### Step 5: Evaluate Results
 
-Each benchmark has its own evaluation script. The scripts read the ground truth from `DATASET_PATHS` and match it to the records by sample ID. They do not need a GPU or torch.
+Each benchmark has its own evaluation script. The scripts read the ground truth from `DATASET_PATHS` and match it to the records by sample ID. They do not need a GPU or torch. 
+[(raw results)](https://drive.google.com/file/d/1v5bxrX9c4Cg1x7Jf5kHrgz9qbbdQBbLN/view?usp=drive_link)
 
 ```bash
 python eva_mathvista.py
