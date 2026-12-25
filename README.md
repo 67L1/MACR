@@ -102,9 +102,9 @@ Run one command per benchmark. Each run starts three worker processes, one per m
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mathvista --z-threshold -0.3 --window-size 16 --answer-bid max_conf --answer-force-marker
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset logicvista --z-threshold -0.3 --window-size 16 --answer-force-marker
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mmstar --z-threshold -0.3 --window-size 8 --initial-trial-windows 2 --delay-bid off --answer-bid max_conf --answer-force-marker
-CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset hallusionbench --z-threshold -0.4 --window-size 16 --answer-bid max_conf --answer-force-marker
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset logicvista --z-threshold -0.3 --window-size 16 --answer-bid max_conf --answer-force-marker --disable-kv-ledger
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset mmstar --z-threshold -0.3 --window-size 16 --initial-trial-windows 2 --answer-bid incumbent --answer-force-marker
+CUDA_VISIBLE_DEVICES=0,1,2 python main.py --dataset hallusionbench --z-threshold -0.4 --window-size 16 --answer-bid majority --answer-force-marker --disable-kv-ledger
 ```
 
 * **Input:** `DATASET_PATHS[<dataset>]` and `MODEL_PATHS` from `main.py`.
