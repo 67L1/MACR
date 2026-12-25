@@ -171,11 +171,12 @@ def build_output_filename(benchmark: Benchmark, args: argparse.Namespace) -> str
         sample_tag = "full" if args.max_samples is None else f"n{args.max_samples}"
     disabled_models = sorted(args.disable_candidate_cache_for or [])
     cache_policy_tag = "" if not disabled_models else "_cacheoff" + "-".join(disabled_models)
+    kv_tag = "_nokvledger" if getattr(args, "disable_kv_ledger", False) else ""
     return (
         f"responses_{benchmark.name}_{benchmark.split}_{VARIANT_TAG}_"
         f"z{parameter_tag(args.z_threshold)}_w{args.window_size}_"
         f"init{args.initial_trial_windows}_max{args.max_new_tokens}_"
-        f"seed{args.seed}_{sample_tag}{cache_policy_tag}.jsonl"
+        f"seed{args.seed}_{sample_tag}{cache_policy_tag}{kv_tag}.jsonl"
     )
 
 
@@ -337,6 +338,8 @@ def build_experiment(
         },
         "token_accounting_scope": "generated_tokens_only",
     }
+    if getattr(args, "disable_kv_ledger", False):
+        experiment["optimization"]["operator_disabled_kv_ledger"] = True
     if args.sample_ids:
         selected = normalized_sample_ids(benchmark, args.sample_ids)
         experiment["expected_selected_total"] = len(selected)
@@ -549,6 +552,7 @@ def build_worker_specs(
                 {"max_new_tokens": args.max_new_tokens} if name == "MiniCPM-V" else {}
             ),
             disable_candidate_cache=name in disabled,
+            disable_kv_ledger=bool(getattr(args, "disable_kv_ledger", False)),
             seed=args.seed,
         )
         for name, factory in ADAPTER_FACTORIES.items()
@@ -656,6 +660,11 @@ def run(benchmark: Benchmark, args: argparse.Namespace, config: RuntimeConfig) -
         for model_name in args.disable_candidate_cache_for or []:
             print(
                 f"[optcache] {model_name} candidate-KV promotion disabled by CLI; "
+                "static input caching remains active"
+            )
+        if getattr(args, "disable_kv_ledger", False):
+            print(
+                "[optcache] KV ledger disabled for all models by CLI; "
                 "static input caching remains active"
             )
         relay = MACRRelay(
