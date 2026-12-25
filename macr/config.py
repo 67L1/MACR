@@ -8,9 +8,9 @@ from macr_ext import answer_bid, boundary
 
 EXT_VERSION = 1
 DELAY_CHOICES = ("off",) + boundary.PRESETS
-ANSWER_CHOICES = ("off",) + answer_bid.RULES
+ANSWER_CHOICES = ("off",) + answer_bid.RESELECT_RULES
 _DELAY_TAGS = {"newline": "nl", "sentence": "sent", "clause": "clause"}
-_ANSWER_TAGS = {"max_conf": "maxconf", "majority": "majority"}
+_ANSWER_TAGS = {"max_conf": "maxconf", "majority": "majority", "incumbent": "incumbent"}
 
 
 def add_ext_arguments(parser: argparse.ArgumentParser) -> None:
@@ -44,7 +44,8 @@ def add_ext_arguments(parser: argparse.ArgumentParser) -> None:
         help="Answer bidding: once an answer marker is written, every model answers after it; "
         "off = the last model in charge answers alone (original MACR); "
         "max_conf = the answer with the highest z wins; "
-        "majority = hard majority vote, ties broken by z (default).",
+        "majority = hard majority vote, ties broken by z (default); "
+        "incumbent = run answer bidding and keep the incumbent model's answer.",
     )
     group.add_argument(
         "--answer-max-tokens",
