@@ -71,6 +71,13 @@ def build_parser(dataset_choices: list[str]) -> argparse.ArgumentParser:
         default=None,
         help="Disable winner candidate-KV promotion for these models; static input caching stays on.",
     )
+    parser.add_argument(
+        "--disable-kv-ledger",
+        "--disable_kv_ledger",
+        dest="disable_kv_ledger",
+        action="store_true",
+        help="Disable cross-round KV-ledger reuse for all models; static input caching stays on.",
+    )
     parser.add_argument("--dataset-path", default=None, help="Override DATASET_PATHS[<dataset>].")
     parser.add_argument("--output-file", default=None)
     parser.add_argument("--seed", type=int, default=323)
