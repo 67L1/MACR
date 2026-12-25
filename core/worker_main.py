@@ -17,6 +17,7 @@ class WorkerSpec:
     device: str
     init_kwargs: dict[str, Any] = field(default_factory=dict)
     disable_candidate_cache: bool = False
+    disable_kv_ledger: bool = False
     seed: int | None = None
 
 
@@ -227,6 +228,8 @@ def run_worker(conn: Any, spec: WorkerSpec) -> None:
             adapter.load()
             if spec.disable_candidate_cache:
                 adapter.disable_candidate_cache()
+            if spec.disable_kv_ledger:
+                adapter._disable_kv_ledger("operator_disabled")
         info = {
             "kv_ledger_enabled": getattr(adapter, "kv_ledger_enabled", None),
             "kv_ledger_disabled_reasons": list(getattr(adapter, "kv_ledger_disabled_reasons", [])),
